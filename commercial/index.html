@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commercial REI Marketing Funnel</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --bg: #f9f8f6;
+    --surface: #ffffff;
+    --text: #1c1c1a;
+    --muted: #6b6b66;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 28px 16px 80px;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+    letter-spacing: -.01em;
+  }
+
+  .subtitle {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .funnel {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .stage-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  .stage-section {
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  .row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 6px;
+  }
+
+  .node {
+    border-radius: 10px;
+    padding: 9px 14px;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    border: 1.5px solid transparent;
+    min-width: 110px;
+    text-align: center;
+    user-select: none;
+  }
+
+  .node:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(0,0,0,.12); }
+  .node:active { transform: scale(.97); }
+
+  .n-title { font-size: 12px; font-weight: 600; line-height: 1.35; }
+  .n-sub   { font-size: 10.5px; margin-top: 2px; line-height: 1.35; opacity: .78; }
+
+  .group-box {
+    border-radius: 12px;
+    padding: 10px 12px;
+    border: 1.5px solid transparent;
+    flex: 1;
+  }
+
+  .group-title {
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .group-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .lp-node {
+    border-radius: 12px;
+    padding: 12px 24px;
+    text-align: center;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    max-width: 360px;
+    margin: 0 auto;
+    user-select: none;
+  }
+
+  .lp-node:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(0,0,0,.14); }
+
+  .arrow-down {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 4px 0;
+    gap: 0;
+  }
+  .arrow-shaft {
+    width: 2px;
+    height: 14px;
+    opacity: .45;
+  }
+  .arrow-head {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    opacity: .6;
+  }
+
+  /* Stage colors */
+  .tofu-bg    { background: #dbeafe; border-color: #1d4ed8; color: #1e3a8a; }
+  .tofu-group { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
+  .tofu-label { background: #bfdbfe; color: #1e3a8a; }
+
+  .mofu-bg    { background: #fef3c7; border-color: #b45309; color: #78350f; }
+  .mofu-group { background: #fffbeb; border-color: #fcd34d; color: #78350f; }
+  .mofu-label { background: #fde68a; color: #78350f; }
+
+  .bofu-bg    { background: #dcfce7; border-color: #15803d; color: #14532d; }
+  .bofu-label { background: #bbf7d0; color: #14532d; }
+
+  .close-bg    { background: #fce7f3; border-color: #be185d; color: #831843; }
+  .close-label { background: #fbcfe8; color: #831843; }
+
+  /* Info panel */
+  .info-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.18);
+    z-index: 50;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .info-overlay.open { display: flex; }
+
+  .info-panel {
+    background: #fff;
+    border-radius: 16px 16px 0 0;
+    padding: 20px 20px 32px;
+    width: 100%;
+    max-width: 680px;
+    border-top: 3px solid #e5e5e0;
+    animation: slideUp .2s ease;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  .info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .info-stage-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+    display: inline-block;
+  }
+
+  .info-title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    flex: 1;
+  }
+
+  .info-close {
+    background: none;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: 12px;
+  }
+
+  .info-body {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .info-tofu  { border-top-color: #1d4ed8; }
+  .info-mofu  { border-top-color: #b45309; }
+  .info-bofu  { border-top-color: #15803d; }
+  .info-close-c { border-top-color: #be185d; }
+
+  .badge-tofu  { background: #bfdbfe; color: #1e3a8a; }
+  .badge-mofu  { background: #fde68a; color: #78350f; }
+  .badge-bofu  { background: #bbf7d0; color: #14532d; }
+  .badge-close { background: #fbcfe8; color: #831843; }
+
+  .hint {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    opacity: .7;
+  }
+
+  .liveboard-btn {
+    display: block;
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .liveboard-btn a {
+    display: inline-block;
+    padding: 8px 20px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #1c1c1a;
+    background: #fff;
+    border: 1.5px solid #d1d1cc;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background .15s, border-color .15s;
+  }
+
+  .liveboard-btn a:hover {
+    background: #f0efed;
+    border-color: #999;
+  }
+
+  .loop-label {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+    opacity: .7;
+  }
+
+  @media (min-width: 520px) {
+    .group-box { min-width: 140px; max-width: 210px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="liveboard-btn" style="margin-bottom:16px">
+  <a href="https://agencynearme.notion.site/Patriot-Property-Buyer-Agency-Liveboard-3494087b0f70802e83a4e54c131b2ce3?pvs=74" target="_top">&#8592; Back to Liveboard</a>
+</div>
+
+<div class="funnel">
+  <h1>Commercial REI Marketing Funnel</h1>
+  <p class="subtitle">Commercial Property Acquisitions — Tap any node to learn more</p>
+  <p class="hint">↓ Tap any box for details</p>
+
+  <!-- TOFU -->
+  <div class="stage-section">
+    <span class="stage-label tofu-label">🔵 TOFU — Awareness &amp; Lead Generation</span>
+    <div class="row">
+
+      <div class="group-box tofu-group">
+        <div class="group-title">📣 Inbound</div>
+        <div class="group-inner">
+          <div class="node tofu-bg" onclick="show('meta')">
+            <div class="n-title">📘 Meta · Commercial</div><div class="n-sub">Property Freedom Guide</div>
+          </div>
+          <div class="node tofu-bg" onclick="show('lp')">
+            <div class="n-title">🌐 Landing Page</div><div class="n-sub">patriotpropertybuyer.com/commercial</div>
+          </div>
+          <div class="node tofu-bg" onclick="show('bb')">
+            <div class="n-title">📊 Buy Box Page</div><div class="n-sub">patriotpropertybuyer.com/buy-box</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-box tofu-group">
+        <div class="group-title">🎯 Outbound</div>
+        <div class="group-inner">
+          <div class="node tofu-bg" onclick="show('out')">
+            <div class="n-title">🎯 Direct Outreach</div><div class="n-sub">Kelly · Cold Call + SMS</div>
+          </div>
+          <div class="node tofu-bg" onclick="show('dm')">
+            <div class="n-title">📬 Direct Mail</div><div class="n-sub">TBD</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Arrow -->
+  <div class="arrow-down">
+    <div class="arrow-shaft" style="background:#b45309"></div>
+    <div class="arrow-head" style="border-top:7px solid #b45309"></div>
+  </div>
+
+  <!-- MOFU -->
+  <div class="stage-section">
+    <span class="stage-label mofu-label">🟡 MOFU — Nurture &amp; Qualify</span>
+    <div class="row" style="margin-top:8px">
+      <div class="node mofu-bg" onclick="show('ghl')" style="min-width:200px">
+        <div class="n-title">🧲 Funnelz.ai · GoHighLevel</div>
+        <div class="n-sub">Commercial Property Leads Pipeline</div>
+      </div>
+    </div>
+
+    <div class="arrow-down">
+      <div class="arrow-shaft" style="background:#b45309"></div>
+      <div class="arrow-head" style="border-top:7px solid #b45309"></div>
+    </div>
+
+    <div class="row">
+      <div class="node mofu-bg" onclick="show('seq')" style="min-width:200px">
+        <div class="n-title">📅 18-Month Commercial Cadence</div>
+        <div class="n-sub">Email + SMS sequences</div>
+      </div>
+    </div>
+
+    <div class="arrow-down">
+      <div class="arrow-shaft" style="background:#b45309"></div>
+      <div class="arrow-head" style="border-top:7px solid #b45309"></div>
+    </div>
+
+    <div class="row">
+      <div class="node mofu-bg" onclick="show('kelly')" style="min-width:195px">
+        <div class="n-title">🤖 AI Agent · Kelly</div>
+        <div class="n-sub">📞 856-238-5310</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Arrow -->
+  <div class="arrow-down">
+    <div class="arrow-shaft" style="background:#15803d"></div>
+    <div class="arrow-head" style="border-top:7px solid #15803d"></div>
+  </div>
+
+  <!-- BOFU -->
+  <div class="stage-section">
+    <span class="stage-label bofu-label">🟢 BOFU — Appointment &amp; Offer</span>
+    <div class="row" style="margin-top:8px">
+      <div class="node bofu-bg" onclick="show('murph')" style="min-width:155px">
+        <div class="n-title">📞 Murph’s Calendar</div><div class="n-sub">2-option close</div>
+      </div>
+      <div class="node bofu-bg" onclick="show('offer')" style="min-width:130px">
+        <div class="n-title">💰 Offer</div><div class="n-sub">Presented</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Arrow -->
+  <div class="arrow-down">
+    <div class="arrow-shaft" style="background:#be185d"></div>
+    <div class="arrow-head" style="border-top:7px solid #be185d"></div>
+  </div>
+
+  <!-- CLOSE -->
+  <div class="stage-section">
+    <span class="stage-label close-label">🟣 Close &amp; Disposition</span>
+    <div class="row" style="margin-top:8px">
+      <div class="node close-bg" onclick="show('closed')" style="min-width:120px">
+        <div class="n-title">✅ Closed</div><div class="n-sub">Deal won</div>
+      </div>
+      <div class="node close-bg" onclick="show('rej')" style="min-width:130px">
+        <div class="n-title">↩️ Offer Rejected</div><div class="n-sub">Back to nurture</div>
+      </div>
+      <div class="node close-bg" onclick="show('ltfu')" style="min-width:140px">
+        <div class="n-title">🔁 Long-Term Follow-Up</div><div class="n-sub">Re-enters cadence</div>
+      </div>
+      <div class="node close-bg" onclick="show('dead')" style="min-width:100px">
+        <div class="n-title">⛔ Dead</div><div class="n-sub">No longer viable</div>
+      </div>
+    </div>
+    <div class="loop-label">↩️ Rejected → Long-Term Follow-Up → re-enters 18-Month Cadence</div>
+  </div>
+
+</div>
+
+<div class="liveboard-btn" style="margin-top:20px">
+  <a href="https://agencynearme.notion.site/Patriot-Property-Buyer-Agency-Liveboard-3494087b0f70802e83a4e54c131b2ce3?pvs=74" target="_top">&#8592; Back to Liveboard</a>
+</div>
+
+<!-- INFO OVERLAY -->
+<div class="info-overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="info-panel" id="info-panel">
+    <div id="info-badge-wrap"></div>
+    <div class="info-header">
+      <div class="info-title" id="info-title"></div>
+      <button class="info-close" onclick="closeInfo()">✕</button>
+    </div>
+    <div class="info-body" id="info-body"></div>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  'meta':   {stage:'TOFU',sc:'tofu', t:'Meta · Commercial — Property Freedom Guide', b:'Facebook/Instagram ad campaign targeting commercial property owners. The Property Freedom Guide lead magnet educates owners on options for selling commercial assets and captures contact info for the funnel.'},
+  'lp':     {stage:'TOFU',sc:'tofu', t:'Landing Page — patriotpropertybuyer.com/commercial', b:'Dedicated commercial landing page. All paid traffic and outbound referrals converge here. Simple opt-in captures name, phone, and property details. Feeds directly into the GHL pipeline.'},
+  'bb':     {stage:'TOFU',sc:'tofu', t:'Buy Box Page — patriotpropertybuyer.com/buy-box', b:'Public-facing buy box criteria page. Lets commercial property owners self-qualify by seeing what types of properties Patriot is actively acquiring. Drives qualified traffic to the landing page.'},
+  'out':    {stage:'TOFU',sc:'tofu', t:'Direct Outreach — Kelly (Cold Call + SMS)', b:'Proactive outbound campaign. Kelly handles cold calling and SMS outreach to targeted commercial property owner lists. Multi-touch sequences drive leads into the GHL pipeline for nurturing.'},
+  'dm':     {stage:'TOFU',sc:'tofu', t:'Direct Mail (TBD)', b:'Planned direct mail campaign targeting commercial property owners. Channel and creative still being finalized. Will feed leads into the same GHL pipeline as other TOFU sources.'},
+  'ghl':    {stage:'MOFU',sc:'mofu', t:'Funnelz.ai · GoHighLevel — Commercial Pipeline', b:'Central CRM pipeline in GoHighLevel (via Funnelz.ai). All leads from inbound and outbound sources land here. Tracks lead status, triggers automated sequences, and manages the full commercial acquisition workflow.'},
+  'seq':    {stage:'MOFU',sc:'mofu', t:'18-Month Commercial Cadence', b:'Long-term nurture sequence combining email and SMS touchpoints over 18 months. Commercial deals have longer sales cycles — this cadence keeps Patriot top-of-mind through consistent, value-driven follow-up until the owner is ready to transact.'},
+  'kelly':  {stage:'MOFU',sc:'mofu', t:'AI Agent · Kelly — 856-238-5310', b:'AI-powered voice agent handling inbound and outbound calls for the commercial pipeline. Kelly qualifies leads, answers questions, and books appointments on Murph’s calendar. Available 24/7 at 856-238-5310.'},
+  'murph':  {stage:'BOFU',sc:'bofu', t:'Murph’s Calendar — 2-Option Close', b:'Qualified leads are booked onto Murph’s calendar using a 2-option close (\"Does Tuesday at 10 or Thursday at 2 work better?\"). The appointment is the conversion event that bridges nurture to offer.'},
+  'offer':  {stage:'BOFU',sc:'bofu', t:'Offer Presented', b:'Cash or terms offer presented to the commercial property owner. Based on property analysis, market comps, and acquisition criteria. Delivered during or shortly after the scheduled appointment with Murph.'},
+  'closed': {stage:'Close',sc:'close-c', t:'Closed — Deal Won', b:'Purchase agreement executed, title cleared, and deal funded. Property acquired and added to the portfolio or dispositioned to an end buyer or JV partner.'},
+  'rej':    {stage:'Close',sc:'close-c', t:'Offer Rejected', b:'Owner declines the current offer. Lead is not lost — it moves to Long-Term Follow-Up for continued nurturing. Many commercial deals close on the 2nd or 3rd offer after circumstances change.'},
+  'ltfu':   {stage:'Close',sc:'close-c', t:'Long-Term Follow-Up', b:'Rejected leads re-enter the 18-Month Commercial Cadence for continued nurture. Timing is everything in commercial — market shifts, tenant turnover, or personal changes often bring sellers back. Leads that go fully cold move to Dead.'},
+  'dead':   {stage:'Close',sc:'close-c', t:'Dead — No Longer Viable', b:'Lead is fully disqualified: property sold to someone else, owner no longer interested after extended follow-up, or property doesn’t meet buy box criteria. Removed from active sequences.'},
+};
+
+const badgeClass = {tofu:'badge-tofu',mofu:'badge-mofu',bofu:'badge-bofu','close-c':'badge-close'};
+const panelClass = {tofu:'info-tofu',mofu:'info-mofu',bofu:'info-bofu','close-c':'info-close-c'};
+
+function show(id) {
+  const d = DATA[id];
+  if (!d) return;
+  const panel = document.getElementById('info-panel');
+  panel.className = 'info-panel ' + (panelClass[d.sc] || '');
+  document.getElementById('info-badge-wrap').innerHTML =
+    `<span class="info-stage-badge ${badgeClass[d.sc]||''}">${d.stage}</span>`;
+  document.getElementById('info-title').textContent = d.t;
+  document.getElementById('info-body').textContent  = d.b;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeInfo() {
+  document.getElementById('overlay').classList.remove('open');
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('overlay')) closeInfo();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeInfo(); });
+</script>
+</body>
+</html>
